@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
@@ -8,6 +8,13 @@ interface NavbarProps {
 
 export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navItems = [
     { label: 'Home', id: 'home' },
@@ -23,28 +30,45 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-20 bg-bg-surface/85 backdrop-blur-md border-b border-white/5 px-6 py-5">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-20 border-b border-white/5 px-6 transition-all duration-300 ${
+        scrolled
+          ? 'bg-bg-surface/95 backdrop-blur-xl py-3 shadow-lg shadow-black/20'
+          : 'bg-bg-surface/85 backdrop-blur-md py-5'
+      }`}
+    >
       <div className="max-w-[88rem] mx-auto flex items-center justify-between">
         {/* Left: Logo */}
-        <button 
+        <button
           onClick={() => handleItemClick('home')}
           className="flex items-center space-x-3 group cursor-pointer focus:outline-none"
         >
-          {/* Generic Abstract Logo SVG */}
+          {/* Paint-drop SVG logo */}
           <svg
-            className="w-8 h-8 text-text-primary transition-transform duration-300 group-hover:scale-105 group-hover:text-accent-link"
-            viewBox="0 0 24 24"
+            className="w-8 h-8 transition-transform duration-300 group-hover:scale-110"
+            viewBox="0 0 32 32"
             fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M12 2L2 7l10 5 10-5-10-5z" />
-            <path d="M2 17l10 5 10-5" />
-            <path d="M2 12l10 5 10-5" />
+            <defs>
+              <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FF5A5F" />
+                <stop offset="100%" stopColor="#00B4D8" />
+              </linearGradient>
+            </defs>
+            {/* Paint drop shape */}
+            <path
+              d="M16 3 C16 3, 7 14, 7 20 C7 24.97 11.03 29 16 29 C20.97 29 25 24.97 25 20 C25 14 16 3 16 3Z"
+              fill="url(#dropGrad)"
+            />
+            {/* Shine highlight */}
+            <ellipse cx="13" cy="17" rx="2.5" ry="4" fill="white" fillOpacity="0.25" transform="rotate(-15 13 17)" />
           </svg>
-          <span className="text-2xl font-medium tracking-tight text-text-primary group-hover:text-accent-link transition-colors duration-200">
+          <span
+            className={`text-2xl font-medium tracking-tight transition-colors duration-200 ${
+              scrolled ? 'text-text-primary' : 'text-text-primary group-hover:text-accent-link'
+            }`}
+          >
             Colorificio
           </span>
         </button>
@@ -63,16 +87,16 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent-link rounded-full" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-accent-cta to-accent-link rounded-full" />
                 )}
               </button>
             );
           })}
         </div>
 
-         {/* Right: CTA Button */}
+        {/* Right: CTA Button */}
         <div className="hidden md:block">
-          <button 
+          <button
             onClick={() => handleItemClick('contatti')}
             className="bg-accent-cta text-bg-main hover:opacity-90 transition-all font-semibold px-7 py-2.5 rounded-full text-base shadow-lg shadow-black/20 focus:outline-none cursor-pointer"
           >
@@ -80,7 +104,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
           </button>
         </div>
 
-        {/* Pulsante menu mobile */}
+        {/* Mobile menu toggle */}
         <div className="md:hidden flex items-center">
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -94,7 +118,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {isOpen && (
-        <div className="md:hidden absolute top-[73px] left-0 right-0 bg-bg-surface/95 backdrop-blur-md border-b border-white/5 px-6 py-6 space-y-4 flex flex-col shadow-lg animate-fade-in">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-bg-surface/95 backdrop-blur-xl border-b border-white/5 px-6 py-6 space-y-4 flex flex-col shadow-lg animate-fade-in">
           {navItems.map((item) => (
             <button
               key={item.id}

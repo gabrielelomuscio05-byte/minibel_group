@@ -9,6 +9,7 @@ import Contact from './components/Contact';
 import { Sparkles } from 'lucide-react';
 import { StackedCircularFooter } from '@/components/ui/stacked-circular-footer';
 import { ScrollReelTestimonials } from '@/components/ui/scroll-reel-testimonials';
+import Stats from './components/Stats';
 
 const TESTIMONIALS = [
   {
@@ -211,8 +212,11 @@ export default function App() {
           {/* 2. Hero Section */}
           <Hero onExploreProducts={() => handleNavigation('prodotti')} />
 
+          {/* 2b. Stats Bar */}
+          <Stats />
+
           {/* 3. Prodotti Section */}
-          <Products 
+          <Products
             onSelectVernici={handleSelectVernici} 
             onSelectCategory={handleSelectOtherCategory} 
           />

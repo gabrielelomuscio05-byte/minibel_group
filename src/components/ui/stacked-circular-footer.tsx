@@ -86,6 +86,7 @@ function StackedCircularFooter() {
             <a href="#home" className="text-text-muted hover:text-accent-link transition-colors duration-200">Home</a>
             <a href="#prodotti" className="text-text-muted hover:text-accent-link transition-colors duration-200">Prodotti</a>
             <a href="#chi-siamo" className="text-text-muted hover:text-accent-link transition-colors duration-200">Chi Siamo</a>
+            <a href="#recensioni-clienti" className="text-text-muted hover:text-accent-link transition-colors duration-200">Recensioni</a>
             <a href="#contatti" className="text-text-muted hover:text-accent-link transition-colors duration-200">Contatti</a>
           </nav>
           <div className="mb-8 flex space-x-4">
